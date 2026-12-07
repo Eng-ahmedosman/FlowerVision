@@ -1,15 +1,18 @@
 # 🌸 FlowerVision
 ### Deep Learning-Based Flower Classification Using MobileNetV2 and SVM
 
-FlowerVision is a Computer Vision project designed to classify flower images into five categories using deep feature extraction with **MobileNetV2** and a **Support Vector Machine (SVM)** classifier.
+FlowerVision is a Computer Vision project that classifies flower images into five categories using deep feature extraction with **MobileNetV2** and a **Support Vector Machine (SVM)** classifier.
 
-The project combines transfer learning, feature engineering, machine learning, and a desktop graphical user interface to deliver an offline flower classification system.
+The project combines transfer learning, deep feature extraction, classical machine learning, and a desktop graphical interface. Once the required packages and model files are installed locally, image prediction works **offline**.
 
----
+## Project Team | فريق المشروع
 
-## 🚀 Project Overview
+- أحمد إيهاب رفعت عثمان
+- منة محمد محمد دياب
+- ياسمين مصطفى يسن
+- ملك طارق صالح البلاسي
 
-FlowerVision recognizes five flower categories:
+## Supported Flower Classes
 
 - Daisy
 - Dandelion
@@ -17,271 +20,210 @@ FlowerVision recognizes five flower categories:
 - Sunflowers
 - Tulips
 
-The final architecture uses a pretrained MobileNetV2 backbone to extract deep visual features, followed by Average and Max Pooling to generate a 2560-dimensional feature representation.
+## Model Architecture
 
-A StandardScaler and RBF-kernel SVM classifier are then used for classification.
+**Final model:** MobileNetV2 + Average/Max Pooling + RBF SVM
 
----
-
-## 🧠 Model Architecture
-
-**Final Model: MobileNetV2 + AVG/MAX Pooling + RBF SVM**
-
-Pipeline:
-
-1. Input Image
-2. Image Preprocessing
-3. Pretrained MobileNetV2 Feature Extractor
-4. Global Average Pooling
-5. Global Max Pooling
-6. Feature Concatenation (2560 Features)
+1. Input image
+2. Image preprocessing using the MobileNetV2 ImageNet transform
+3. Pretrained MobileNetV2 feature extractor
+4. Global Average Pooling (1,280 features)
+5. Global Max Pooling (1,280 features)
+6. Concatenation into a 2,560-dimensional feature vector
 7. StandardScaler
-8. RBF Support Vector Machine
-9. Predicted Flower Class
-
-### Model Configuration
+8. RBF-kernel Support Vector Machine
 
 | Component | Configuration |
 |---|---|
-| Backbone | MobileNetV2 |
-| Pretrained Weights | ImageNet |
-| Feature Extraction | Deep Features |
-| Pooling | Average + Max |
-| Feature Dimensions | 2560 |
-| Feature Scaling | StandardScaler |
+| Backbone | MobileNetV2 pretrained on ImageNet |
+| Pooling | Global Average + Global Max |
+| Feature dimensions | 2,560 |
+| Scaling | StandardScaler |
 | Classifier | SVM |
 | Kernel | RBF |
 | C | 10 |
-| Gamma | Scale |
-| Number of Classes | 5 |
+| Gamma | scale |
+| Classes | 5 |
 
----
-
-## 📊 Dataset
+## Dataset
 
 The project uses the public `flower_photos` dataset.
 
-| Dataset Split | Images |
+| Split | Images |
 |---|---:|
 | Training | 2,348 |
 | Validation | 588 |
-| Testing | 734 |
+| Held-out Test | 734 |
 | **Total** | **3,670** |
 
-The dataset is divided using stratified splitting to maintain class distribution.
+The dataset images are **not stored in this GitHub repository**. This keeps the repository smaller and avoids uploading thousands of image files.
 
-The held-out test set is excluded from model selection and training.
+- **For inference:** the dataset is not required. The saved SVM model and MobileNetV2 weights are included in the repository.
+- **For retraining/reproducing the experiments:** download and prepare the dataset by running `python src/prepare_dataset.py`. This step requires an internet connection.
 
----
+The dataset is split using stratified sampling. The held-out Test split was excluded from model selection and training.
 
-## 📈 Model Performance
+## Model Performance
 
-### 5-Fold Cross Validation
+### 5-Fold Cross-Validation
 
-Model selection was performed using Stratified 5-Fold Cross Validation on the development dataset (Training + Validation).
+Model selection was performed on the combined Training + Validation development set using Stratified 5-Fold Cross-Validation.
 
 | Metric | Result |
 |---|---:|
-| Mean Accuracy | 90.74% |
-| Mean Macro F1 | 90.60% |
+| Mean CV Accuracy | 90.74% |
+| Mean CV Macro F1 | 90.60% |
 | Pooled OOF Macro F1 | 90.61% |
 
 ### Final Held-Out Test Results
 
-The selected model was evaluated on the untouched test dataset.
+The selected model was evaluated on the untouched held-out Test split after model selection.
 
 | Metric | Result |
 |---|---:|
-| Accuracy | **91.69%** |
+| Test Accuracy | **91.69%** |
 | Macro Precision | 91.58% |
 | Macro Recall | 91.70% |
 | Macro F1-Score | **91.58%** |
 | Weighted F1-Score | 91.71% |
 
-### Per-Class Performance
+### Per-Class Test Performance
 
-| Flower Class | Precision | Recall | F1-Score |
-|---|---:|---:|---:|
-| Daisy | 92.74% | 90.55% | 91.63% |
-| Dandelion | 94.35% | 93.30% | 93.82% |
-| Roses | 85.11% | 93.75% | 89.22% |
-| Sunflowers | 93.48% | 92.14% | 92.81% |
-| Tulips | 92.21% | 88.75% | 90.45% |
+| Flower Class | Precision | Recall | F1-Score | Support |
+|---|---:|---:|---:|---:|
+| Daisy | 92.74% | 90.55% | 91.63% | 127 |
+| Dandelion | 94.35% | 93.30% | 93.82% | 179 |
+| Roses | 85.11% | 93.75% | 89.22% | 128 |
+| Sunflowers | 93.48% | 92.14% | 92.81% | 140 |
+| Tulips | 92.21% | 88.75% | 90.45% | 160 |
 
----
+These are the recorded results from the project's final held-out test evaluation. Do not use this Test split to tune hyperparameters or select another model.
 
-## 🖥️ Desktop Application
+## Quick Start: Run the Desktop Application
 
-FlowerVision includes a graphical desktop application developed using Python Tkinter.
+### 1. Download the project
 
-### Application Features
-
-- Upload flower images.
-- Display image previews.
-- Classify images into five flower categories.
-- Display prediction results and decision scores.
-- Use GPU acceleration when CUDA is available.
-- Support offline inference using locally stored model files and pretrained weights.
-
-### Launch Application
-
-```powershell
-python src\flower_app_mobilenet.py
-```
-
----
-
-## 🛠️ Technologies Used
-
-- Python
-- PyTorch
-- TorchVision
-- OpenCV
-- NumPy
-- Pandas
-- Scikit-learn
-- Scikit-image
-- Matplotlib
-- Tkinter
-- CUDA
-
----
-
-## 📁 Project Structure
-
-```text
-FlowerVision/
-│
-├── data/
-│   └── processed/
-│       ├── class_distribution.png
-│       ├── class_mapping.csv
-│       ├── feature_summary.csv
-│       ├── flower_dataset_manifest.csv
-│       └── split_class_counts.csv
-│
-├── models/
-│   ├── pretrained/
-│   │   └── mobilenet_v2-7ebf99e0.pth
-│   │
-│   └── deep_learning/
-│       ├── cross_validation/
-│       │   ├── best_mobilenet_svm_candidate.joblib
-│       │   ├── best_mobilenet_svm_metadata.json
-│       │   ├── best_mobilenet_svm_oof_report.txt
-│       │   └── mobilenet_svm_cv_results.csv
-│       │
-│       └── final_test/
-│           ├── test_metrics.json
-│           ├── test_classification_report.txt
-│           ├── test_predictions.csv
-│           └── test_confusion_matrix.png
-│
-├── src/
-│   ├── prepare_dataset.py
-│   ├── extract_features.py
-│   ├── extract_mobilenet_features.py
-│   ├── evaluate_mobilenet_cv.py
-│   ├── evaluate_mobilenet_final_test.py
-│   ├── flower_app_mobilenet.py
-│   └── [Additional experiment scripts]
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-
----
-
-## ⚙️ Installation
-
-### 1. Clone Repository
-
-```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/Eng-ahmedosman/FlowerVision.git
 cd FlowerVision
 ```
 
-### 2. Create Virtual Environment
+Alternatively, use **Code → Download ZIP** on GitHub and extract the archive.
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell:**
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+**macOS / Linux:**
 
-```powershell
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install the project dependencies
+
+```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Application
+### 4. Install PyTorch and TorchVision for your device
 
-```powershell
-python src\flower_app_mobilenet.py
+PyTorch installation differs depending on the operating system and whether you want CPU or GPU execution. Use the official PyTorch installation selector and choose the options that match your computer:
+
+https://pytorch.org/get-started/locally/
+
+Install the generated command in the activated virtual environment. Install a matching PyTorch and TorchVision build.
+
+### 5. Launch FlowerVision
+
+```bash
+python src/flower_app_mobilenet.py
 ```
 
----
+Choose a flower image in the application to view the predicted class.
 
-## 🔬 Reproducing the Training Pipeline
+## Running in Google Colab
 
-To reproduce the complete experimental workflow:
+A ready-to-use inference notebook is included in the **FlowerVision Team Package**:
 
-**Stage 1 – Dataset Preparation**
+`notebooks/FlowerVision_Colab_Inference.ipynb`
 
-```powershell
-python src\prepare_dataset.py
-```
+1. Open Google Colab.
+2. Upload/open the notebook from the Team Package.
+3. Follow the notebook cells in order.
+4. Upload a flower image when prompted.
+5. Run inference using the saved model.
 
-**Stage 2 – Traditional Feature Extraction**
+Colab normally provides PyTorch already. If the notebook reports a missing dependency, follow the installation cell in the notebook. Select a GPU runtime if you want GPU acceleration; CPU inference is also supported.
 
-```powershell
-python src\extract_features.py
-```
+## Testing with Images Outside the Dataset
 
-**Stage 3 – MobileNetV2 Deep Feature Extraction**
+The **FlowerVision Team Package** includes five sample flower images intended for practical inference testing. These are separate from the training dataset and can be used to check the application without downloading `flower_photos`.
 
-```powershell
-python src\extract_mobilenet_features.py
-```
+For a fair practical check, also test with your own flower photographs that were not used during training.
 
-**Stage 4 – Model Selection Using 5-Fold Cross Validation**
+## Reproducing the Training Pipeline
 
-```powershell
-python src\evaluate_mobilenet_cv.py
-```
+The following steps are for users who want to reproduce the experiments. They are **not required** to run the desktop application.
 
-**Stage 5 – Final Held-Out Test Evaluation**
+1. Prepare and split the dataset:
 
-```powershell
-python src\evaluate_mobilenet_final_test.py
-```
+   ```bash
+   python src/prepare_dataset.py
+   ```
 
-**Stage 6 – Launch Desktop Application**
+2. Extract traditional image features:
 
-```powershell
-python src\flower_app_mobilenet.py
-```
+   ```bash
+   python src/extract_features.py
+   ```
 
----
+3. Extract MobileNetV2 deep features:
 
-## 🔒 Reproducibility and Data Integrity
+   ```bash
+   python src/extract_mobilenet_features.py
+   ```
 
-- Stratified dataset splitting.
-- Separate training, validation, and test sets.
-- Five-fold cross-validation for model selection.
-- Test data excluded from hyperparameter tuning.
-- Pretrained weights stored locally.
-- Final inference model stored independently.
-- Offline prediction support.
+4. Run model selection with 5-fold cross-validation:
 
----
+   ```bash
+   python src/evaluate_mobilenet_cv.py
+   ```
 
-## 🎯 Project Objective
+5. Run the final held-out Test evaluation only after model selection is complete:
 
-The main objective of FlowerVision is to demonstrate how transfer learning and deep feature extraction can improve image classification performance compared with traditional handcrafted feature approaches.
+   ```bash
+   python src/evaluate_mobilenet_final_test.py
+   ```
 
-The project also demonstrates the integration of deep learning and classical machine learning into a practical Computer Vision desktop application.
+**Important:** the cross-validation stage evaluates multiple configurations and can take a long time, especially on CPU. The final Test split must remain separate from model selection. Do not tune the model based on final Test results.
+
+## Repository Contents
+
+- `src/` — data preparation, feature extraction, evaluation, and application scripts.
+- `models/deep_learning/cross_validation/` — selected MobileNetV2 + SVM model and cross-validation outputs.
+- `models/deep_learning/final_test/` — final held-out test metrics and reports.
+- `models/pretrained/` — local pretrained MobileNetV2 weights.
+- `data/processed/` — dataset manifest and descriptive metadata; not the original flower images.
+- `requirements.txt` — common Python dependencies.
+- `notebooks/` — the Colab inference notebook is supplied in the separate Team Package.
+
+## Offline Inference
+
+After Python dependencies, PyTorch/TorchVision, the saved SVM model, and the pretrained MobileNetV2 weights are present locally, the desktop application can classify images without an internet connection.
+
+Internet is required for initial package installation and for downloading the dataset if you want to reproduce training.
+
+## Technologies
+
+Python · PyTorch · TorchVision · MobileNetV2 · OpenCV · NumPy · Pandas · Scikit-learn · Matplotlib · Tkinter
 
 ---
 
