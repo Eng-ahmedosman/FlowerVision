@@ -1,0 +1,35 @@
+{
+  "selected_algorithm": "SVM (RBF)",
+  "selected_representation": "Flattened pixels (32x32)",
+  "feature_array_key": "X_flat",
+  "classes": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "selection_metric": "validation_macro_f1",
+  "validation_metrics": {
+    "accuracy": 0.5221088435374149,
+    "precision_macro": 0.5267051708956316,
+    "recall_macro": 0.5105063438469367,
+    "f1_macro": 0.510311197901321
+  },
+  "test_metrics": {
+    "accuracy": 0.5613079019073569,
+    "precision_macro": 0.5628697951939794,
+    "recall_macro": 0.5522166367646781,
+    "f1_macro": 0.5517560359272096
+  },
+  "model_configuration": {
+    "description": "StandardScaler + RBF-kernel Support Vector Classifier",
+    "parameters": {
+      "kernel": "rbf",
+      "C": 1.0,
+      "gamma": "scale"
+    }
+  },
+  "experiment_count": 16,
+  "evaluation_policy": "All model/feature comparisons used the validation split. The selected configuration was refitted on train + validation and evaluated once on the held-out test split."
+}

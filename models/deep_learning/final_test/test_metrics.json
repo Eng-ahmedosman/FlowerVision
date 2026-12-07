@@ -1,0 +1,14 @@
+{
+  "model": "MobileNetV2 AVG+MAX + RBF SVM",
+  "feature_key": "X_avgmax",
+  "feature_dimensions": 2560,
+  "test_images": 734,
+  "accuracy": 0.9168937329700273,
+  "precision_macro": 0.915769308051655,
+  "recall_macro": 0.9169802552613884,
+  "f1_macro": 0.9158492739557456,
+  "precision_weighted": 0.9182663033744666,
+  "recall_weighted": 0.9168937329700273,
+  "f1_weighted": 0.9171047426209563,
+  "test_policy": "One final evaluation after model selection using Train+Validation cross-validation. Do not tune or select models based on these results."
+}

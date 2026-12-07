@@ -1,0 +1,45 @@
+{
+  "stage": "Stage 9 - Stratified 5-Fold Cross-Validation",
+  "development_rows": 2936,
+  "class_counts": {
+    "daisy": 506,
+    "dandelion": 719,
+    "roses": 513,
+    "sunflowers": 559,
+    "tulips": 639
+  },
+  "n_splits": 5,
+  "shuffle": true,
+  "random_state": 42,
+  "test_policy": "Test rows were excluded from all CV processing and metrics.",
+  "models": {
+    "original_baseline": {
+      "feature_blocks": [
+        "X_flat",
+        "X_color",
+        "X_hog"
+      ],
+      "preprocessing": "Fold-fitted StandardScaler per block, divide each block by sqrt(original feature count).",
+      "classifier": "SVC RBF",
+      "C": 10.0,
+      "gamma": "scale"
+    },
+    "tuned_candidate": {
+      "feature_blocks": [
+        "X_flat",
+        "X_color",
+        "X_hog"
+      ],
+      "preprocessing": "Fold-fitted StandardScaler for pixels/color; HOG StandardScaler -> PCA(128) -> StandardScaler; divide by sqrt(block dimensions).",
+      "feature_weights": {
+        "X_flat": 1.25,
+        "X_color": 1.0,
+        "X_hog": 1.0
+      },
+      "classifier": "SVC RBF",
+      "C": 10.0,
+      "gamma": "scale"
+    }
+  },
+  "interpretation_warning": "This CV is a development/stability comparison, not a fully independent unbiased estimate: the candidate configuration was previously selected using the old validation split, which is included in Train+Validation here. Do not use these CV results to claim performance on unseen external data."
+}

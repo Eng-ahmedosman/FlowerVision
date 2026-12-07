@@ -1,0 +1,25 @@
+{
+  "evaluation": "external_inference_only",
+  "number_of_images_evaluated": 5,
+  "number_correct": 3,
+  "number_incorrect": 2,
+  "accuracy": 0.6,
+  "precision_macro": 0.4,
+  "recall_macro": 0.6,
+  "f1_macro": 0.4666666666666666,
+  "model": "SVM (RBF) with feature fusion",
+  "feature_keys": [
+    "X_flat",
+    "X_color",
+    "X_hog"
+  ],
+  "model_classes": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "skipped_images": [],
+  "important_note": "Ground-truth labels are inferred from external_test_images subfolder names. Verify every image's actual flower class. This is a small exploratory external check, not a reliable estimate of generalization performance."
+}

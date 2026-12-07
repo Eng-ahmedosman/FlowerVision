@@ -1,0 +1,19 @@
+{
+  "algorithm": "SVM (RBF)",
+  "representation": "Flattened pixels (32x32)",
+  "feature_array_key": "X_flat",
+  "best_parameters": {
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "selection_metric": "validation_macro_f1",
+  "best_validation_metrics": {
+    "accuracy": 0.5476190476190477,
+    "precision_macro": 0.5527159320183171,
+    "recall_macro": 0.5414059507979231,
+    "f1_macro": 0.5429066844150137
+  },
+  "fit_policy": "Refitted on train + validation after selection.",
+  "test_policy": "The test split was not loaded, evaluated, or used for selection during this tuning stage."
+}

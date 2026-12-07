@@ -1,0 +1,4 @@
+split,daisy,dandelion,roses,sunflowers,tulips
+test,127,179,128,140,160
+train,405,575,410,447,511
+validation,101,144,103,112,128

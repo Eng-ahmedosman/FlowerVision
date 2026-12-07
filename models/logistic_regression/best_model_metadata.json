@@ -1,0 +1,20 @@
+{
+  "selected_representation": "Color histogram",
+  "feature_array_key": "X_color",
+  "classes": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "selection_metric": "validation_macro_f1",
+  "test_metrics": {
+    "accuracy": 0.44141689373297005,
+    "precision_macro": 0.43893547441409647,
+    "recall_macro": 0.4333550895174416,
+    "f1_macro": 0.4328687908539835
+  },
+  "final_model_convergence_warning": false,
+  "note": "The test set was held out during feature selection and model comparison, then used once for final evaluation."
+}

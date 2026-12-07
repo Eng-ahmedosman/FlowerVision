@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.6607629427792916,
+  "precision_macro": 0.6605860805860806,
+  "recall_macro": 0.6564392446317815,
+  "f1_macro": 0.6557624511163531,
+  "test_images": 734,
+  "selected_feature_keys": [
+    "X_flat",
+    "X_color",
+    "X_hog"
+  ],
+  "algorithm": "SVM (RBF)",
+  "C": 10.0,
+  "gamma": "scale"
+}

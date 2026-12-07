@@ -1,0 +1,12 @@
+Images checked: 25
+Feature vectors match: True
+Model input vectors match: True
+Predictions match: True
+Decision scores match: True
+Maximum feature differences:
+X_flat: 0
+X_color: 0
+X_hog: 0
+
+This checks pipeline consistency, not model accuracy.
+No model training, tuning, or model/application modification was performed.

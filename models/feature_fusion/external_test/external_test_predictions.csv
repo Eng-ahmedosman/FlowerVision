@@ -1,0 +1,6 @@
+image,image_path,true_label,predicted_label,correct,decision_score_daisy,decision_score_dandelion,decision_score_roses,decision_score_sunflowers,decision_score_tulips
+daisy_external.jpg,external_test_images\daisy\daisy_external.jpg,daisy,daisy,True,4.20984955389325,2.0477539861808522,3.1180682447340793,-0.24063608785823443,1.0510459013018238
+dandelion_external.jpg,external_test_images\dandelion\dandelion_external.jpg,dandelion,tulips,False,-0.20848099914209028,1.0177929274585802,3.0122148081844102,1.9248823544393927,4.217039551000578
+rose_external.jpg,external_test_images\roses\rose_external.jpg,roses,roses,True,3.1498349908121996,2.1036441663964625,4.2159719246368885,-0.2500841725310914,0.9686076253734285
+sunflower_external.jpg,external_test_images\sunflowers\sunflower_external.jpg,sunflowers,daisy,False,4.2192397106982265,3.2039650614976423,1.9037140779346602,0.8360972754136702,-0.22665432864770835
+tulip_external.jpg,external_test_images\tulips\tulip_external.jpg,tulips,tulips,True,2.035680356286968,0.7748001719911864,3.2124094785791355,-0.2790455893343321,4.280809311043256

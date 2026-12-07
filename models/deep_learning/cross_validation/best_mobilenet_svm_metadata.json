@@ -1,0 +1,27 @@
+{
+  "stage": 12,
+  "backbone": "MobileNetV2 pretrained on ImageNet",
+  "feature_key": "X_avgmax",
+  "feature_dimensions": 2560,
+  "selected_model": {
+    "feature_key": "X_avgmax",
+    "classifier": "rbf_svm",
+    "C": 10.0
+  },
+  "cross_validation": {
+    "method": "StratifiedKFold",
+    "n_splits": 5,
+    "random_state": 42,
+    "development_images": 2936,
+    "test_images_excluded": 734,
+    "mean_accuracy": 0.9073566735041547,
+    "std_accuracy": 0.008048399411687614,
+    "mean_macro_f1": 0.9060410540625139,
+    "std_macro_f1": 0.008040796810077407,
+    "pooled_oof_accuracy": 0.9073569482288828,
+    "pooled_oof_macro_f1": 0.9060928440862981
+  },
+  "pipeline": "StandardScaler followed by the selected SVM classifier",
+  "test_policy": "Held-out Test split excluded from all model selection and fitting.",
+  "note": "The selected configuration was chosen using development-set cross-validation. Its OOF score is a model-selection result; the untouched Test split is reserved for one final evaluation."
+}

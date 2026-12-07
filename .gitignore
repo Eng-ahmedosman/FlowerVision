@@ -1,0 +1,27 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+data/raw/
+data/processed/flower_features.npz
+
+models/deep_learning/mobilenetv2_features.npz
+
+# Exclude experimental model binaries
+models/**/*.joblib
+!models/deep_learning/cross_validation/best_mobilenet_svm_candidate.joblib
+
+models/**/*.pth
+!models/pretrained/mobilenet_v2-7ebf99e0.pth
+
+external_test_images/
+
+*.tmp
+*.log
+
+FlowerVision_Report_Evidence*.zip

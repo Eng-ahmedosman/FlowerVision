@@ -1,0 +1,24 @@
+{
+  "selected_experiment": "Pixels + Color + HOG",
+  "feature_array_keys": [
+    "X_flat",
+    "X_color",
+    "X_hog"
+  ],
+  "algorithm": "SVM (RBF)",
+  "parameters": {
+    "kernel": "rbf",
+    "C": 10.0,
+    "gamma": "scale"
+  },
+  "selection_metric": "validation_macro_f1",
+  "best_validation_metrics": {
+    "accuracy": 0.6173469387755102,
+    "precision_macro": 0.6183417903794064,
+    "recall_macro": 0.6114933983863018,
+    "f1_macro": 0.612454025593782
+  },
+  "feature_block_scaling": "Each block is standardized using the fit split and divided by sqrt(number of features) to balance blocks in the RBF distance.",
+  "fit_policy": "Final selected model refitted on train + validation.",
+  "test_policy": "Test split was not loaded or used in this stage."
+}

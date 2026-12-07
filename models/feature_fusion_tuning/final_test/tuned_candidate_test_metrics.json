@@ -1,0 +1,19 @@
+{
+  "test_images": 734,
+  "correct": 467,
+  "incorrect": 267,
+  "accuracy": 0.6362397820163488,
+  "precision_macro": 0.6308059536504027,
+  "recall_macro": 0.6285587424826087,
+  "f1_macro": 0.6271678606184713,
+  "pca_components": 128,
+  "feature_weights": {
+    "X_flat": 1.25,
+    "X_color": 1.0,
+    "X_hog": 1.0
+  },
+  "C": 10.0,
+  "gamma": "scale",
+  "class_weight": null,
+  "test_policy": "Candidate selected using Training/Validation only; evaluated once on held-out Test."
+}

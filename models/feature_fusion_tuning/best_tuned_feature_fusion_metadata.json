@@ -1,0 +1,25 @@
+{
+  "stage": "Stage 7 - Feature-Fusion Optimization",
+  "algorithm": "SVM (RBF)",
+  "pca_components": 128,
+  "feature_weights": {
+    "X_flat": 1.25,
+    "X_color": 1.0,
+    "X_hog": 1.0
+  },
+  "parameters": {
+    "C": 10.0,
+    "gamma": "scale",
+    "class_weight": null
+  },
+  "validation_metrics": {
+    "accuracy": 0.6360544217687075,
+    "precision_macro": 0.6359018572649837,
+    "recall_macro": 0.6339570063542415,
+    "f1_macro": 0.6339905244839674
+  },
+  "previous_baseline_validation_macro_f1": 0.612454025593782,
+  "validation_improvement_over_baseline": 0.021536498890185385,
+  "test_policy": "Test split was not loaded or evaluated.",
+  "warning": "Separate candidate model. Do not replace the current app model until the app's preprocessing is updated and tested."
+}

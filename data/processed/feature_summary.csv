@@ -1,0 +1,5 @@
+representation,features_per_image
+Flattened pixels (32x32),3072
+Color histogram (16 bins x 3 channels),48
+Shape features,5
+HOG,8100
